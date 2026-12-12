@@ -4,7 +4,7 @@ on:
       branches: master
 jobs:
    build-deploy:
-     runs-on: ubuntu-latest
+     runs-on: self-hosted
      steps:
        - name: checkout code
          uses: actions/checkout@v5
@@ -24,29 +24,7 @@ jobs:
          run: mvn package
        - name: verify war file  
          run: ls -lh target/
-      # Switch back to Java 8
-       - name: Setup Java 8 Again
-         uses: actions/setup-java@v5
-         with:
-          distribution: temurin
-          java-version: '8'
 
-      # Configure Maven Settings
-       - name: Configure Maven settings.xml
-         run: |
-          mkdir -p ~/.m2
-          cat > ~/.m2/settings.xml <<EOF
-          <settings>
-            <servers>
-              <server>
-                <id>nexus</id>
-                <username>${{ secrets.NEXUS_USERNAME }}</username>
-                <password>${{ secrets.NEXUS_PASSWORD }}</password>
-              </server>
-            </servers>
-          </settings>
-          EOF
-    # Deploy to Nexus
        - name: Deploy Artifact to Nexus
          run: |
            mvn deploy \
