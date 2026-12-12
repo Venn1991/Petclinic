@@ -24,9 +24,4 @@ jobs:
          run: mvn package
        - name: verify war file  
          run: ls -lh target/
-
-       - name: Deploy Artifact to Nexus
-         run: |
-           mvn deploy \
-            -DskipTests \
-            -DaltDeploymentRepository=nexus::default::${{ secrets.NEXUS_REPO_URL }}      
+     
